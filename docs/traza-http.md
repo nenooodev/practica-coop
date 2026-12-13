@@ -1,28 +1,30 @@
 # Traza HTTP y evidencias — Práctica cooperativa UD1
 
 Servidor: Spring Boot 4.0.5 en `http://localhost:8080` (captura local con
-`curl -v`; equivalencias con HTTPie al final). No se enviaron cookies,
-tokens ni cabecera `Authorization`; si existieran, se redactarían como
-`<REDACTED>`.
+HTTPie 3.2.4, comando `http --verbose`; ver reproducción al final). No se
+enviaron cookies, tokens ni cabecera `Authorization`; si existieran, se
+redactarían como `<REDACTED>`.
 
 ## Slice HTTP: `GET /api/info` (endpoint nuevo)
 
-Petición enviada por el cliente:
+Cliente usado: HTTPie 3.2.4 (`http --verbose GET http://localhost:8080/api/info`).
+Petición enviada y respuesta recibida (salida literal de la captura):
 
 ```
 GET /api/info HTTP/1.1
+Accept-Encoding: gzip, deflate, zstd
+Connection: keep-alive
+User-Agent: HTTPie/3.2.4
+Accept: application/json, */*;q=0.5
+Content-Type: application/json
 Host: localhost:8080
-User-Agent: curl/8.23.0
-Accept: */*
-```
 
-Respuesta recibida (salida literal de la captura):
-
-```
 HTTP/1.1 200
 Content-Type: application/json
 Content-Length: 67
-Date: Sun, 13 Dec 2026 18:50:33 GMT
+Date: Sun, 13 Dec 2026 18:51:57 GMT
+Keep-Alive: timeout=60
+Connection: keep-alive
 
 {"application":"hello-server","purpose":"observe-server-execution"}
 ```
@@ -41,32 +43,36 @@ Explicación:
 
 ## Slice seguridad/error: error controlado (ruta inexistente)
 
-```
-GET /ruta-inexistente HTTP/1.1
-Host: localhost:8080
-```
+Captura HTTPie (`http --verbose GET http://localhost:8080/ruta-inexistente`):
 
 ```
+GET /ruta-inexistente HTTP/1.1
+User-Agent: HTTPie/3.2.4
+Accept: application/json, */*;q=0.5
+Host: localhost:8080
+
 HTTP/1.1 404
 Content-Type: application/json
 Transfer-Encoding: chunked
-Date: Sun, 13 Dec 2026 18:50:33 GMT
+Date: Sun, 13 Dec 2026 18:51:57 GMT
 
-{"timestamp":"2026-12-13T18:50:33.560Z","status":404,"error":"Not Found","path":"/ruta-inexistente"}
+{"timestamp":"2026-12-13T18:51:57.488Z","status":404,"error":"Not Found","path":"/ruta-inexistente"}
 ```
 
-Y un límite por método no permitido:
+Y un límite por método no permitido (captura HTTPie):
 
 ```
 POST /api/info HTTP/1.1
-```
+User-Agent: HTTPie/3.2.4
+Host: localhost:8080
 
-```
 HTTP/1.1 405
 Allow: GET
 Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sun, 13 Dec 2026 18:51:57 GMT
 
-{"timestamp":"2026-12-13T18:50:36.491Z","status":405,"error":"Method Not Allowed","path":"/api/info"}
+{"timestamp":"2026-12-13T18:51:57.597Z","status":405,"error":"Method Not Allowed","path":"/api/info"}
 ```
 
 Medida justificada: la respuesta de error es JSON controlado y mínimo
@@ -111,7 +117,7 @@ BUILD SUCCESS
 | `GET /ruta-inexistente` | 404 `application/json` | Error controlado (arriba) |
 | `POST /api/info` | 405, `Allow: GET` | Error controlado (arriba) |
 
-## Reproducir con HTTPie (equivalente a la captura con curl)
+## Reproducir la captura con HTTPie
 
 Con el servidor arrancado (`./mvnw spring-boot:run`):
 
