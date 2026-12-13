@@ -19,13 +19,10 @@ plantilla común.
 
 | Integrante | Usuario GitHub | Slice o responsabilidad |
 |---|---|---|
-| Propietario/a del repositorio | `@nenooodev` | Integración, endpoint/TDD, HTTP y seguridad/error (ver `docs/traza-http.md`) |
-| Integrante 2 | _pendiente de asignar por el equipo_ | Revisión de la traza HTTP |
-| Integrante 3 | _pendiente de asignar por el equipo_ | Revisión de seguridad/error |
-| Integrante 4 (si procede) | _pendiente de asignar por el equipo_ | Revisión y defensa |
+| Integrante único | `@nenooodev` | HTTP/traza, endpoint y prueba TDD, seguridad/error e integración (ver `docs/traza-http.md`) |
 
-> Completar los usuarios reales del equipo antes de la entrega en Moodle;
-> no se inventan datos personales en este repositorio.
+> Equipo formado por una única persona, según declara el propio alumnado.
+> No se añaden datos personales en este repositorio.
 
 No añadas contraseñas, tokens, cookies reales, datos personales ni rutas
 locales del equipo.
