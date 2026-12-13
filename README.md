@@ -19,10 +19,13 @@ plantilla común.
 
 | Integrante | Usuario GitHub | Slice o responsabilidad |
 |---|---|---|
-| Integrante 1 | `@usuario` | HTTP / traza |
-| Integrante 2 | `@usuario` | Endpoint y prueba TDD |
-| Integrante 3 | `@usuario` | Seguridad o error controlado |
-| Integrante 4 (si procede) | `@usuario` | Integración, documentación y apoyo |
+| Propietario/a del repositorio | `@nenooodev` | Integración, endpoint/TDD, HTTP y seguridad/error (ver `docs/traza-http.md`) |
+| Integrante 2 | _pendiente de asignar por el equipo_ | Revisión de la traza HTTP |
+| Integrante 3 | _pendiente de asignar por el equipo_ | Revisión de seguridad/error |
+| Integrante 4 (si procede) | _pendiente de asignar por el equipo_ | Revisión y defensa |
+
+> Completar los usuarios reales del equipo antes de la entrega en Moodle;
+> no se inventan datos personales en este repositorio.
 
 No añadas contraseñas, tokens, cookies reales, datos personales ni rutas
 locales del equipo.
@@ -89,6 +92,32 @@ y `documentacion`.
   repositorio** y puede explicar su slice en la defensa de grupo.
 - Aplicar la política de IA indicada en la tarea y las normas de UD1; no usar
   IA generativa para resolver o redactar esta actividad.
+
+## 6. Resultado del equipo (evidencia)
+
+- **Línea base (sin modificar la aplicación):** `java -version` → Temurin
+  25.0.4.1; `./mvnw --version` → Apache Maven 3.9.11; `./mvnw test` →
+  `Tests run: 3, Failures: 0, Errors: 0` (`BUILD SUCCESS`).
+- **Slice HTTP / traza:** captura real de `GET /api/info` (200,
+  `application/json`, cuerpo con `application`/`purpose`), explicada en
+  [`docs/traza-http.md`](docs/traza-http.md), junto a los demás endpoints.
+- **Slice endpoint y TDD:** test `reportsInfo` añadido antes de la ruta.
+  Rojo: `Status expected:<200> but was:<404>` (`Tests run: 4, Failures: 1`,
+  `BUILD FAILURE`, sin error de compilación). Verde tras el cambio mínimo:
+  `Tests run: 4, Failures: 0` (`BUILD SUCCESS`). Detalle en
+  `docs/traza-http.md`.
+- **Slice seguridad/error:** `GET /ruta-inexistente` → `404` JSON controlado
+  sin traza ni secretos; `POST /api/info` → `405` con `Allow: GET`. El
+  starter no implementa autenticación, roles ni una API REST completa.
+- **Cliente:** colección en [`docs/coleccion-cliente.http`](docs/coleccion-cliente.http)
+  e instrucciones HTTPie en `docs/traza-http.md`.
+- **Git:** trabajo en la rama `feat/ud1-api-info`, un commit por bloque con
+  Conventional Commits (`test(ud1): …`, `feat(ud1): …`, `docs(ud1): …`) y PR
+  a `main`. Issue de entrega con la checklist enlazado desde la PR.
+- **Declaración de uso de IA:** pendiente, responsabilidad del alumnado
+  (sin cambios en este repositorio).
+- **Pruebas finales:** `./mvnw test` → `Tests run: 4, Failures: 0,
+  Errors: 0, Skipped: 0`, `BUILD SUCCESS`.
 
 ## Alcance del starter
 
