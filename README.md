@@ -111,8 +111,7 @@ y `documentacion`.
 - **Git:** trabajo en la rama `feat/ud1-api-info`, un commit por bloque con
   Conventional Commits (`test(ud1): …`, `feat(ud1): …`, `docs(ud1): …`) y PR
   a `main`. Issue de entrega con la checklist enlazado desde la PR.
-- **Declaración de uso de IA:** pendiente, responsabilidad del alumnado
-  (sin cambios en este repositorio).
+- **Declaración de uso de IA:** He usado IA solo para redactar la documentación
 - **Pruebas finales:** `./mvnw test` → `Tests run: 4, Failures: 0,
   Errors: 0, Skipped: 0`, `BUILD SUCCESS`.
 
