@@ -1,0 +1,22 @@
+### GET /api/info — endpoint de la práctica
+GET http://localhost:8080/api/info
+Accept: application/json
+
+### GET / — HTML inicial
+GET http://localhost:8080/
+
+### GET /api/hello — JSON inicial
+GET http://localhost:8080/api/hello
+Accept: application/json
+
+### GET /health — estado
+GET http://localhost:8080/health
+Accept: application/json
+
+### GET ruta inexistente — error controlado (404)
+GET http://localhost:8080/ruta-inexistente
+Accept: application/json
+
+### POST /api/info — metodo no permitido (405, Allow: GET)
+POST http://localhost:8080/api/info
+Accept: application/json
